@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="style_karta.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Карта Дня — Віртуальна Ворожка</title>
+</head>
+<body>
+
+  <svg width="0" height="0">
+    <defs>
+      <linearGradient id="neonGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ff00ff">
+          <animate attributeName="stop-color" values="#ff00ff;#00ffff;#ff00ff" dur="6s" repeatCount="indefinite" />
+        </stop>
+        <stop offset="100%" stop-color="#00ffff">
+          <animate attributeName="stop-color" values="#00ffff;#ff00ff;#00ffff" dur="6s" repeatCount="indefinite" />
+        </stop>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div class="nav-wrapper">
+    <div>
+      <button id="menu-button" onclick="toggleMenu()">&#10022;</button>
+    <div class="dropdown" id="menu-dropdown">
+      <a href="index.html">Головна</a>
+      <a href="chat.html">Чат-бот</a>
+    </div>
+
+    </div>
+    <svg class="neon-pentagram" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="48" class="neon-circle" />
+      <polygon points="50,5 79,95 5,38 95,38 21,95" class="neon-polygon" />
+    </svg>
+    <span id="logo-text">Гадалка AI</span>
+  </div>
+
+  <header>
+    <h1>🔮 Карта Дня</h1>
+    <p class="lead">Дозволь магії Таро доторкнутися до твого шляху</p>
+  </header>
+
+  <main>
+    <section class="card-container">
+      <img id="tarot-image" src="" alt="Карта Таро" onclick="openLightbox()" />
+      <div class="card-title" id="tarot-title"></div>
+      <div class="card-desc" id="tarot-prophecy"></div>
+      <button class="cta-button" onclick="location.href='chat.html'">Хочу глибше пророцтво</button>
+    </section>
+  </main>
+
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <span class="close">&times;</span>
+    <img class="lightbox-content" id="lightbox-img" src="" alt="Карта Таро">
+  </div>
+
+  <footer>
+    &copy; 2025 Віртуальна Ворожка. Усі права захищено.
+  </footer>
+  <script>
+    const tarotCards = [
+      {
+        title: "Місяць",
+        image: "img/the-moon.jpg",
+        prophecy: "Туман істини ще не розвіявся. Довірся своїй інтуїції, а не словам."
+      },
+      {
+        title: "Сонце",
+        image: "img/the-sun.jpg",
+        prophecy: "Світло й тепло наближаються. Радій, бо це твій час розквіту!"
+      },
+      {
+        title: "Вежа",
+        image: "img/the-tower.jpg",
+        prophecy: "Старе руйнується, щоб народити нове. Прийми зміни зі спокоєм."
+      },
+      {
+        title: "Закохані",
+        image: "img/the-lovers.jpg",
+        prophecy: "На горизонті — вибір серця. Прислухайся до внутрішнього голосу."
+      },
+      {
+        title: "Блазень",
+        image: "img/the-fool.jpg",
+        prophecy: "Новий шлях відкрито. Не бійся — стрибни в невідоме з вірою."
+      }
+];
+
+window.addEventListener("DOMContentLoaded", () => {
+      const randomCard = tarotCards[Math.floor(Math.random() * tarotCards.length)];
+      document.getElementById("tarot-image").src = randomCard.image;
+      document.getElementById("tarot-title").textContent = randomCard.title;
+      document.getElementById("tarot-prophecy").textContent = randomCard.prophecy;
+      document.getElementById("lightbox-img").src = randomCard.image;
+});
+  </script>
+<script src="script.js"></script>
+</body>
+</html>
+

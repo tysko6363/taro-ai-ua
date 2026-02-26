@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Гадалка AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+<div class="sidebar" id="sidebar">
+  <h2>Історія</h2>
+  <span class="close-btn" onclick="closeSidebar()">✖</span>
+  <a href="index.html">Головна</a>
+  <a href="karta.html">Карта дня</a>
+  <button onclick="newChat()" class="new-chat-btn">+ Новий чат</button>
+  <ul id="history-list"></ul>
+</div>
+
+<button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+
+
+<div id="logo">
+  <svg class="neon-pentagram" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="neonGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff00ff">
+        <animate attributeName="stop-color" values="#ff00ff;#00ffff;#ff00ff" dur="6s" repeatCount="indefinite" />
+      </stop>
+      <stop offset="100%" stop-color="#00ffff">
+        <animate attributeName="stop-color" values="#00ffff;#ff00ff;#00ffff" dur="6s" repeatCount="indefinite" />
+      </stop>
+    </linearGradient>
+  </defs>
+  <circle cx="50" cy="50" r="48" class="neon-circle" />
+  <polygon points="50,5 79,95 5,38 95,38 21,95" class="neon-polygon" />
+</svg>
+
+  <span id="logo-text">Гадалка AI</span>
+</div>
+
+
+<div class="auth-buttons">
+  <button style="padding: 10px 20px; font-size: 16px;" onclick="openModal()">Увійти / Зареєструватись</button>
+</div>
+
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeModal()">✖</span>
+    <div class="switcher">
+      <button id="switchToLogin" onclick="switchForm('login')">Вхід</button>
+      <button id="switchToRegister" onclick="switchForm('register')">Реєстрація</button>
+    </div>
+    <div id="login-form">
+      <h2>Вхід</h2>
+      <input type="text" placeholder="Ім’я">
+      <input type="password" placeholder="Пароль">
+      <button>Увійти</button>
+    </div>
+    <div id="register-form" style="display: none;">
+      <h2>Реєстрація</h2>
+      <input type="text" placeholder="Ім’я">
+      <input type="email" placeholder="Ел. пошта">
+      <input type="password" placeholder="Пароль">
+      <button>Зареєструватись</button>
+    </div>
+  </div>
+</div>
+
+<div id="app">
+  <div id="start-message">🔮 З чим ти до мене сьогодні прийшов?</div>
+  <div id="chat-container"></div>
+  <div id="input-area" class="centered">
+    <textarea id="question" rows="3" placeholder="Задай своє питання..."></textarea>
+    <button onclick="askFortune()">Гадати</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
